@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Новогодний календарь 🎄 31 шар — 31 факт</title>
+  <meta name="description" content="Новогодний адвент-календарь: 31 шар на ёлке, каждый день декабря — новый интересный факт.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lobster&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="evening">
+
+  <!-- Небо -->
+  <div id="sky">
+    <div class="sky-layer morning"></div>
+    <div class="sky-layer day"></div>
+    <div class="sky-layer evening"></div>
+    <div class="sky-layer night"></div>
+    <canvas id="stars"></canvas>
+    <div class="aurora"><span></span><span></span></div>
+    <div class="sun"></div>
+    <div class="moon"></div>
+  </div>
+
+  <!-- Санта на санях -->
+  <div id="sleigh"><span class="bob">🦌🦌🛷✨</span></div>
+
+  <!-- Лес -->
+  <svg id="forest" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+
+  <!-- Ёлка -->
+  <div id="treeWrap">
+    <svg id="tree" viewBox="0 0 600 860" aria-label="Новогодняя ёлка с 31 шаром"></svg>
+  </div>
+
+  <!-- Снег, ветер, салют -->
+  <canvas id="snow"></canvas>
+
+  <!-- Интерфейс -->
+  <header class="hud">
+    <h1>Новогодний календарь</h1>
+    <div class="sub" id="greeting">&nbsp;</div>
+    <div class="chips">
+      <span class="chip" id="countdown">🎆 …</span>
+      <span class="chip" id="progress">🎄 Открыто 0/31</span>
+      <span class="chip" id="windChip">🌬️ Ветер: лёгкий</span>
+    </div>
+  </header>
+
+  <nav class="controls">
+    <button id="btnTime" title="Время суток">🌗</button>
+    <button id="btnLights" title="Режим гирлянды">💡</button>
+    <button id="btnWind" title="Подуть ветром">🌬️</button>
+    <button id="btnSound" title="Звук">🔔</button>
+    <button id="btnHelp" title="Как это работает">❔</button>
+  </nav>
+
+  <div id="previewBadge" hidden>🔧 Режим предпросмотра: все шары открыты</div>
+
+  <div id="help" class="panel" hidden>
+    <h3>🎄 Как это работает?</h3>
+    <ul>
+      <li>На ёлке висят <b>31 шар</b> — по одному на каждый день декабря.</li>
+      <li>Шар №1 висит внизу, №31 — на самой верхушке.</li>
+      <li>Каждый день открывается новый шар. Шар, который можно открыть, <b>светится золотым</b>.</li>
+      <li>Пропустил день? Не страшно: открытые раньше шары никуда не денутся.</li>
+      <li>Внутри каждого шара — записка с интересным фактом. <b>У каждого посетителя свой набор фактов!</b></li>
+      <li>Сайт сам определяет время суток: утро, день, вечер или ночь. Кнопка 🌗 переключает его вручную.</li>
+      <li>Нажми на звезду или кнопку 💡, чтобы сменить режим гирлянды, и на подарки, чтобы их потрясти 🎁</li>
+    </ul>
+    <button class="btn" id="helpClose">Понятно! ✨</button>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- Открытие шара -->
+  <div id="modal" aria-modal="true" role="dialog">
+    <div class="modal-bg"></div>
+    <div class="stage">
+      <div class="flash"></div>
+      <div class="ballWrap"><svg id="bigBall"></svg></div>
+      <div class="burst"></div>
+      <div class="note">
+        <div class="note-head">
+          <span id="noteDay">1 декабря</span>
+          <span id="noteBall">Шар №1</span>
+        </div>
+        <div class="note-emoji" id="noteEmoji">🎄</div>
+        <p class="note-text" id="noteText"></p>
+        <div class="note-meta" id="noteMeta"></div>
+        <div class="note-actions">
+          <button class="btn ghost" id="noteShare">📤 Поделиться</button>
+          <button class="btn" id="noteClose">Закрыть ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="facts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
